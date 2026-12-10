@@ -237,5 +237,34 @@ function renderSearch(){
   run();
 }
 </script>
+<!-- sj-tour: 사용법 안내 (공용 /tour/tour.js) -->
+<script>
+window.SJ_TOUR={key:'us-active-etf',
+page:()=>{const b=document.querySelector('.tabs .tab[aria-selected="true"]');const t=b?b.dataset.t:'rank';if(t==='rank'&&document.querySelector('#detail .detail'))return 'etf';return t},
+pages:{
+rank:{label:'① ETF 순위',steps:[
+{sel:'#app .lag',k:'기준',h:'보유 내역 기준',p:'운용사가 전 거래일 장 마감 기준 보유 내역을 다음 날 공개합니다. 매수·매도는 두 시점의 보유 주식 수 차이로 추정한 것입니다.'},
+{sel:'#app .tabs',k:'탭',h:'네 가지 보기',p:'① ETF 순위·포트폴리오 · ② 오늘의 매매 · ③ AI ETF 비교 · ④ 종목 검색. 탭마다 처음 들어가면 짧은 안내가 나옵니다.'},
+{sel:'#pane [data-g]',k:'그룹',h:'그룹 필터',p:'AI·기술 · 성장주 · 가치·코어·팩터 · 인컴 · 글로벌 그룹별로 걸러 봅니다.'},
+{sel:'#pane [data-s]',k:'정렬',h:'정렬 기준',p:'순자산 · 1개월 · 3개월 · 연초 이후 · 1년 수익률 · 거래대금 순으로 바꿉니다.'},
+{sel:'#pane tr[data-e]',k:'ETF',h:'ETF 줄 누르기',p:'줄을 누르면 아래에 그 ETF의 보유 포트폴리오와 최근 매매 이력이 펼쳐집니다. \'최근 매매\' 칸은 마지막으로 매매가 감지된 날과 건수입니다.'}]},
+etf:{label:'ETF 상세',steps:[
+{sel:'#detail .kv',k:'요약',h:'ETF 요약',p:'운용사, 보유 기준일 등입니다. \'갱신 지연\'이 보이면 운용사 자료가 늦게 올라온 것입니다.'},
+{sel:'#detail .sub-tabs',k:'보기',h:'보유 포트폴리오 · 최근 매매 이력',p:'버튼으로 현재 보유 종목(비중·주식 수)과 날짜별 매매(신규 편입·전량 매도·매수·매도)를 바꿔 봅니다.'},
+{sel:'#detail .tbl-wrap',k:'표',h:'종목 표',p:'표 안에서 스크롤하면 제목 줄이 고정됩니다. 같은 ETF 줄을 다시 누르면 상세가 닫힙니다.'}]},
+trades:{label:'② 오늘의 매매',steps:[
+{sel:'#pane [data-d]',k:'기간',h:'기간',p:'최근 1일 · 7일 · 30일 동안 감지된 매매를 봅니다. 위 그룹 칩으로 걸러 볼 수도 있습니다.'},
+{sel:'#pane .agg',k:'공통',h:'여러 ETF가 함께 사고판 종목',p:'🔺 여러 ETF가 함께 산 종목(신규·매수), 🔻 함께 판 종목(매도·전량 매도)입니다. 옆 꼬리표는 그 ETF 티커입니다.'},
+{sel:'#pane .tblock',k:'ETF별',h:'ETF별 매매',p:'날짜별·ETF별 매매 목록입니다. ETF 이름을 누르면 ① 탭의 그 ETF 상세로 이동합니다.'}]},
+ai:{label:'③ AI ETF 비교',steps:[
+{sel:'#pane table.heat',k:'겹침',h:'① ETF 간 겹침 비율',p:'두 AI·기술 ETF가 공통으로 가진 종목 비중의 합입니다. 100%면 같은 포트폴리오, 진한 칸일수록 많이 겹칩니다.'},
+{sel:'#pane h3 + p + .tbl-wrap',k:'공통',h:'② 공통 보유 종목',p:'2개 이상 ETF가 함께 가진 종목과 ETF별 비중입니다.'},
+{sel:'#pane .agg',k:'단독',h:'③ ETF별 단독 보유 종목',p:'그 ETF만 가진 상위 종목입니다. 매니저의 차별화 포인트를 볼 수 있습니다.'}]},
+search:{label:'④ 종목 검색',steps:[
+{sel:'#q',k:'검색',h:'종목으로 찾기',p:'티커나 종목명(예: NVDA, Tesla)을 두 글자 이상 넣으면, 그 종목을 담은 액티브 ETF와 비중·순위, 최근 매매 내역이 나옵니다.'}]}
+}};
+</script>
+<script src="/tour/tour.js?v=1" defer></script>
+<!-- /sj-tour -->
 </body>
 </html>
